@@ -1,0 +1,313 @@
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.display-font {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111110;
+}
+::-webkit-scrollbar-thumb {
+  background: #2C2C28;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #42423C;
+}
+
+/* Architectural Dot Grid */
+.bg-paper-grain {
+  background-color: #111110;
+  background-image: radial-gradient(rgba(237, 233, 224, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* 1. AMBIENT FLOATING ORB LAMPS */
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  pointer-events: none;
+}
+
+.orb-1 {
+  width: 440px;
+  height: 440px;
+  background: rgba(212, 113, 59, 0.16);
+  top: 8%;
+  left: 10%;
+  animation: driftOrb1 14s ease-in-out infinite alternate;
+}
+
+.orb-2 {
+  width: 480px;
+  height: 480px;
+  background: rgba(110, 158, 130, 0.12);
+  bottom: 10%;
+  right: 8%;
+  animation: driftOrb2 18s ease-in-out infinite alternate;
+}
+
+@keyframes driftOrb1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(120px, 80px) scale(1.15); }
+}
+
+@keyframes driftOrb2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-110px, -90px) scale(1.12); }
+}
+
+/* 2. HIGH-CONTRAST CURSOR LAMP */
+#cursor-lamp {
+  background: radial-gradient(
+    520px circle at var(--cursor-x, 50%) var(--cursor-y, 35%),
+    rgba(212, 113, 59, 0.22),
+    rgba(110, 158, 130, 0.08) 40%,
+    transparent 72%
+  );
+}
+
+/* 3. HERO STAGGERED ENTRANCE & FLOATING PORTRAIT */
+.hero-stagger {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: heroEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes heroEnter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.portrait-float {
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.typing-cursor {
+  color: #D4713B;
+  animation: blinkCursor 0.8s steps(2) infinite;
+}
+
+@keyframes blinkCursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* 4. TRAVELING BORDER BEAM LAMP (GPU 360° ROTATION) */
+.beam-spinner {
+  position: absolute;
+  width: 220%;
+  height: 220%;
+  top: -60%;
+  left: -60%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 240deg,
+    #D4713B 295deg,
+    #FFF7ED 330deg,
+    #6E9E82 350deg,
+    transparent 360deg
+  );
+  animation: spinBeam 3.2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes spinBeam {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 5. VERTICAL SCANLINE LAMP ON PORTRAIT */
+.scanline-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #D4713B, #FFF7ED, #D4713B, transparent);
+  box-shadow: 0 0 22px 5px rgba(212, 113, 59, 0.65);
+  animation: scanVertical 3.8s ease-in-out infinite;
+}
+
+@keyframes scanVertical {
+  0%, 100% {
+    top: 3%;
+    opacity: 0.35;
+  }
+  50% {
+    top: 95%;
+    opacity: 1;
+  }
+}
+
+/* Pulsing Status Lamp */
+.status-pulse {
+  box-shadow: 0 0 0 0 rgba(110, 158, 130, 0.8);
+  animation: pulseLamp 2s infinite;
+}
+
+@keyframes pulseLamp {
+  0% { box-shadow: 0 0 0 0 rgba(110, 158, 130, 0.75); }
+  70% { box-shadow: 0 0 0 10px rgba(110, 158, 130, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(110, 158, 130, 0); }
+}
+
+/* 6. CARD SURFACE SPOTLIGHT & 3D TILT */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.25s ease-out, border-color 0.3s ease;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, -300px) var(--my, -300px),
+    rgba(212, 113, 59, 0.20),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* 7. 3D ROTATING CYLINDER CAROUSEL */
+.carousel-viewport {
+  perspective: 1150px;
+}
+
+.stage-lamp {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 520px;
+  height: 110px;
+  background: radial-gradient(ellipse at center, rgba(212, 113, 59, 0.32), transparent 70%);
+  filter: blur(22px);
+  animation: stageBreath 4s ease-in-out infinite alternate;
+}
+
+@keyframes stageBreath {
+  0% { opacity: 0.55; transform: translateX(-50%) scale(0.95); }
+  100% { opacity: 1; transform: translateX(-50%) scale(1.08); }
+}
+
+.carousel-stage {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.carousel-item {
+  position: absolute;
+  inset: 0;
+  backface-visibility: visible;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 8. 3D 180° FLIP CARDS */
+.flip-wrapper {
+  perspective: 1200px;
+  height: 330px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-wrapper.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Scroll Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Modal Animation */
+.modal-panel {
+  animation: modalEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Print Rules for ATS PDF CV */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-cv, #printable-cv * {
+    visibility: visible;
+  }
+  #printable-cv {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none;
+    margin: 0;
+    padding: 20px;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

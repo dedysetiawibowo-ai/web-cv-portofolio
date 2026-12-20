@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dedy Setia Wibowo — Cybersecurity & Network Engineering</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Editorial & Technical Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#111110] text-[#EDE9E0] antialiased selection:bg-[#D4713B]/30 selection:text-[#EDE9E0] overflow-x-hidden">
+
+  <!-- AMBIENT FLOATING LAMPS & CURSOR SPOTLIGHT -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+  </div>
+  <div id="cursor-lamp" class="pointer-events-none fixed inset-0 z-30"></div>
+
+  <!-- FLOATING NAVBAR -->
+  <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50">
+    <div id="navbar-container" class="relative flex items-center gap-1 bg-[#191917]/90 backdrop-blur-md border border-[#2A2A26] p-1.5 rounded-full shadow-[0_12px_32px_rgba(0,0,0,0.55)]">
+      <span id="nav-indicator" class="absolute top-1.5 bottom-1.5 bg-[#EDE9E0] rounded-full transition-all duration-300 ease-out pointer-events-none"></span>
+
+      <a href="#home" data-section="home" class="nav-link relative z-10 px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#111110] transition-colors">Overview</a>
+      <a href="#about" data-section="about" class="nav-link relative z-10 px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#96928A] hover:text-[#EDE9E0] transition-colors">Stack</a>
+      <a href="#portfolio" data-section="portfolio" class="nav-link relative z-10 px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#96928A] hover:text-[#EDE9E0] transition-colors">Work</a>
+      <a href="#contact" data-section="contact" class="nav-link relative z-10 px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#96928A] hover:text-[#EDE9E0] transition-colors">Contact</a>
+    </div>
+  </nav>
+
+  <!-- 1. HERO SECTION -->
+  <section id="home" class="relative min-h-screen flex items-center pt-28 pb-20 px-6 md:px-16 border-b border-[#242420] bg-paper-grain">
+    <div id="hero-content" class="max-w-6xl mx-auto w-full relative z-10">
+      <!-- Top Status Strip -->
+      <div class="hero-stagger flex flex-wrap items-center justify-between gap-4 pb-8 mb-12 border-b border-[#242420] font-mono text-xs text-[#96928A]" style="--delay: 0.05s;">
+        <div class="flex items-center gap-2.5">
+          <span class="status-pulse w-2.5 h-2.5 rounded-full bg-[#6E9E82]"></span>
+          <span>BANDUNG, ID • AVAILABLE FOR CYBERSECURITY INTERNSHIP</span>
+        </div>
+        <div>TELKOM UNIVERSITY — B.IT (SEMESTER 5)</div>
+      </div>
+
+      <!-- 12-Column Asymmetric Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Left 7 Columns -->
+        <div class="lg:col-span-7 space-y-8">
+          <div class="hero-stagger space-y-4" style="--delay: 0.15s;">
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#D4713B] flex items-center gap-2">
+              <span>FOCUS //</span>
+              <span id="typing-role" class="text-[#EDE9E0] font-semibold">Ethical Hacking</span>
+              <span class="typing-cursor">|</span>
+            </p>
+            <h1 class="display-font text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#EDE9E0] leading-[1.03]">
+              Dedy Setia<br />Wibowo.
+            </h1>
+          </div>
+
+          <p class="hero-stagger text-[#B5B0A6] text-base md:text-lg leading-relaxed max-w-2xl font-normal" style="--delay: 0.25s;">
+            Information Technology student focusing on <span class="text-[#EDE9E0] font-medium">Network Security, Penetration Testing, and Linux Infrastructure</span>. Building practical defensive and offensive fundamentals through isolated lab environments, packet inspection, and the ITBOX Cyber Security Specialist track.
+          </p>
+
+          <!-- Language & OS Badges -->
+          <div class="hero-stagger flex flex-wrap gap-3 pt-1 font-mono text-xs" style="--delay: 0.35s;">
+            <span class="px-3.5 py-2 rounded-lg bg-[#181816]/90 border border-[#282824] text-[#B5B0A6]">
+              ID: <span class="text-[#EDE9E0]">Native</span>
+            </span>
+            <span class="px-3.5 py-2 rounded-lg bg-[#181816]/90 border border-[#282824] text-[#B5B0A6]">
+              EN: <span class="text-[#EDE9E0]">Beginner–Elementary</span>
+            </span>
+            <span class="px-3.5 py-2 rounded-lg bg-[#181816]/90 border border-[#282824] text-[#B5B0A6]">
+              OS: <span class="text-[#EDE9E0]">Kali / Debian</span>
+            </span>
+          </div>
+
+          <!-- Action Buttons with Traveling Border Beam -->
+          <div class="hero-stagger flex flex-wrap items-center gap-3.5 pt-2" style="--delay: 0.45s;">
+            <button onclick="openCvModal()" class="relative p-[2px] rounded-xl overflow-hidden group shadow-[0_0_25px_rgba(212,113,59,0.25)]">
+              <span class="beam-spinner"></span>
+              <span class="relative z-10 inline-flex items-center gap-2.5 bg-[#191816] group-hover:bg-[#24211D] text-[#EDE9E0] px-6 py-3.5 rounded-[10px] font-semibold transition-colors text-sm">
+                <span class="w-2 h-2 rounded-full bg-[#D4713B] animate-ping"></span>
+                Resume / ATS CV
+              </span>
+            </button>
+            <a href="https://wa.me/6285870435093" target="_blank" class="inline-flex items-center gap-2 bg-[#181816] hover:bg-[#22221F] text-[#EDE9E0] border border-[#2C2C28] px-5 py-3.5 rounded-xl font-medium transition-colors text-sm">
+              WhatsApp
+            </a>
+            <a href="mailto:dedysetiawibowo@gmail.com" class="inline-flex items-center gap-2 bg-[#181816] hover:bg-[#22221F] text-[#EDE9E0] border border-[#2C2C28] px-5 py-3.5 rounded-xl font-medium transition-colors text-sm">
+              Email
+            </a>
+          </div>
+        </div>
+
+        <!-- Right 5 Columns: Floating Portrait Frame with Traveling Light Beam & Vertical Scanline -->
+        <div class="hero-stagger lg:col-span-5 flex justify-center lg:justify-end" style="--delay: 0.3s;">
+          <div class="portrait-float relative p-[2px] rounded-2xl overflow-hidden w-full max-w-sm shadow-[0_24px_60px_rgba(0,0,0,0.75)]">
+            <span class="beam-spinner"></span>
+            <div class="relative z-10 bg-[#171715] rounded-[14px] p-3">
+              <div class="relative aspect-[4/5] rounded-xl overflow-hidden bg-[#1E1E1B]">
+                <img src="assets/foto-cv.jpeg"
+                     onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80'"
+                     alt="Dedy Setia Wibowo"
+                     class="w-full h-full object-cover contrast-[1.04]" />
+                <!-- Vertical Scanline Lamp -->
+                <div class="scanline-bar pointer-events-none"></div>
+              </div>
+              <div class="pt-3.5 pb-1 px-1 flex items-center justify-between font-mono text-[11px] text-[#96928A]">
+                <span class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#D4713B] animate-ping"></span>
+                  FIG 01. PORTRAIT
+                </span>
+                <span class="text-[#EDE9E0]">SEC_ANALYST_TRACK</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EDUCATION & TECHNICAL STACK (INDEX 01) -->
+  <section id="about" class="relative z-10 py-24 px-6 md:px-16 border-b border-[#242420]">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 mb-14 border-b border-[#242420]">
+        <div>
+          <span class="font-mono text-xs text-[#D4713B] tracking-widest">01 / BACKGROUND & CAPABILITIES</span>
+          <h2 class="display-font text-3xl md:text-4xl font-bold text-[#EDE9E0] mt-2">Education & Technical Stack</h2>
+        </div>
+        <p class="text-[#96928A] text-sm max-w-md">
+          Core academic foundation paired with practical tools for network analysis, virtualization, and system administration.
+        </p>
+      </div>
+
+      <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Education Card with Spotlight & 3D Tilt -->
+        <div class="spotlight-card tilt-card lg:col-span-5 bg-[#161614]/95 border border-[#262622] rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-5 border-b border-[#242420]">
+              <span class="font-mono text-xs text-[#96928A]">ACADEMIC RECORD</span>
+              <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#D4713B]/15 text-[#D4713B] border border-[#D4713B]/30">
+                Semester 5
+              </span>
+            </div>
+
+            <h3 class="display-font text-2xl font-bold text-[#EDE9E0] mt-5">Telkom University</h3>
+            <p class="text-sm text-[#B5B0A6] mt-1">Bachelor of Information Technology (S1 Teknologi Informasi)</p>
+
+            <p class="font-mono text-[11px] uppercase tracking-wider text-[#96928A] mt-8 mb-3">Relevant Coursework</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-md bg-[#1D1D1A] text-[#D6D2C9] text-xs border border-[#2B2B26]">Cybersecurity Fundamentals</span>
+              <span class="px-3 py-1.5 rounded-md bg-[#1D1D1A] text-[#D6D2C9] text-xs border border-[#2B2B26]">Computer Networking</span>
+              <span class="px-3 py-1.5 rounded-md bg-[#1D1D1A] text-[#D6D2C9] text-xs border border-[#2B2B26]">Network Security</span>
+              <span class="px-3 py-1.5 rounded-md bg-[#1D1D1A] text-[#D6D2C9] text-xs border border-[#2B2B26]">Programming</span>
+              <span class="px-3 py-1.5 rounded-md bg-[#1D1D1A] text-[#D6D2C9] text-xs border border-[#2B2B26]">Database Management</span>
+              <span class="px-3 py-1.5 rounded-md bg-[#1D1D1A] text-[#D6D2C9] text-xs border border-[#2B2B26]">Web Development</span>
+              <span class="px-3 py-1.5 rounded-md bg-[#1D1D1A] text-[#D6D2C9] text-xs border border-[#2B2B26]">System Design</span>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-5 border-t border-[#242420] flex items-center justify-between font-mono text-xs text-[#96928A]">
+            <span>4 Security Labs</span>
+            <span>•</span>
+            <span>4 Tech Projects</span>
+            <span>•</span>
+            <span>7 ITBOX Modules</span>
+          </div>
+        </div>
+
+        <!-- Technical Skills Matrix -->
+        <div class="spotlight-card lg:col-span-7 bg-[#161614]/95 border border-[#262622] rounded-2xl divide-y divide-[#242420]">
+          <div class="p-5 sm:px-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-white/[0.02] transition-colors">
+            <span class="font-mono text-xs text-[#D4713B] uppercase w-40 shrink-0">Cybersecurity</span>
+            <span class="text-sm text-[#EDE9E0] font-medium">Ethical Hacking Fundamentals, OSINT, Reconnaissance</span>
+          </div>
+          <div class="p-5 sm:px-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-white/[0.02] transition-colors">
+            <span class="font-mono text-xs text-[#D4713B] uppercase w-40 shrink-0">Networking</span>
+            <span class="text-sm text-[#EDE9E0] font-medium">TCP/IP, UDP, DNS, HTTP, Network Traffic Analysis</span>
+          </div>
+          <div class="p-5 sm:px-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-white/[0.02] transition-colors">
+            <span class="font-mono text-xs text-[#D4713B] uppercase w-40 shrink-0">Security Tools</span>
+            <span class="text-sm text-[#EDE9E0] font-medium">Wireshark, Shodan</span>
+          </div>
+          <div class="p-5 sm:px-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-white/[0.02] transition-colors">
+            <span class="font-mono text-xs text-[#D4713B] uppercase w-40 shrink-0">Operating Systems</span>
+            <span class="text-sm text-[#EDE9E0] font-medium">Kali Linux, Debian Linux, Windows</span>
+          </div>
+          <div class="p-5 sm:px-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-white/[0.02] transition-colors">
+            <span class="font-mono text-xs text-[#D4713B] uppercase w-40 shrink-0">Programming</span>
+            <span class="text-sm text-[#EDE9E0] font-medium">Python, Go, PHP</span>
+          </div>
+          <div class="p-5 sm:px-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-white/[0.02] transition-colors">
+            <span class="font-mono text-xs text-[#D4713B] uppercase w-40 shrink-0">Web & Database</span>
+            <span class="text-sm text-[#EDE9E0] font-medium">Laravel, PHP, CRUD, MySQL, MariaDB</span>
+          </div>
+          <div class="p-5 sm:px-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-white/[0.02] transition-colors">
+            <span class="font-mono text-xs text-[#D4713B] uppercase w-40 shrink-0">Virtualization</span>
+            <span class="text-sm text-[#EDE9E0] font-medium">VirtualBox, Genymotion</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE 3D ROTATING SHOWCASE: LABS & PROJECTS (INDEX 02) -->
+  <section id="portfolio" class="relative z-10 py-24 px-6 md:px-16 border-b border-[#242420]">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 mb-10 border-b border-[#242420]">
+        <div>
+          <span class="font-mono text-xs text-[#D4713B] tracking-widest">02 / INTERACTIVE 3D SHOWCASE</span>
+          <h2 class="display-font text-3xl md:text-4xl font-bold text-[#EDE9E0] mt-2">Security Labs & Projects</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Category Switcher -->
+          <div class="inline-flex bg-[#171715] p-1 rounded-xl border border-[#282824]">
+            <button onclick="switchWorkCategory('labs')" id="cat-labs" class="px-4 py-2 rounded-lg text-xs font-mono font-medium bg-[#EDE9E0] text-[#111110] transition-colors">
+              Security Labs (04)
+            </button>
+            <button onclick="switchWorkCategory('projects')" id="cat-projects" class="px-4 py-2 rounded-lg text-xs font-mono font-medium text-[#96928A] hover:text-[#EDE9E0] transition-colors">
+              Tech Projects (04)
+            </button>
+          </div>
+
+          <!-- View Mode Switcher -->
+          <div class="inline-flex bg-[#171715] p-1 rounded-xl border border-[#282824]">
+            <button onclick="switchViewMode('carousel')" id="mode-carousel" class="px-3.5 py-2 rounded-lg text-xs font-mono font-medium bg-[#D4713B] text-[#111110] transition-colors">
+              3D Carousel
+            </button>
+            <button onclick="switchViewMode('grid')" id="mode-grid" class="px-3.5 py-2 rounded-lg text-xs font-mono font-medium text-[#96928A] hover:text-[#EDE9E0] transition-colors">
+              3D Flip Grid
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE A: 3D ROTATING CYLINDER CAROUSEL -->
+      <div id="carousel-view" class="reveal">
+        <div id="carousel-viewport" class="carousel-viewport relative h-[440px] sm:h-[460px] w-full flex items-center justify-center overflow-hidden select-none cursor-grab active:cursor-grabbing">
+          <!-- Stage Floor Spotlight -->
+          <div class="stage-lamp pointer-events-none"></div>
+
+          <!-- 3D Rotating Cylinder Stage -->
+          <div id="carousel-stage" class="carousel-stage relative w-[265px] sm:w-[325px] h-[345px] sm:h-[365px]">
+            <!-- Cards injected via JS -->
+          </div>
+        </div>
+
+        <!-- Carousel Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mt-4 pt-5 border-t border-[#242420]">
+          <p class="font-mono text-xs text-[#96928A]">
+            360° Auto-Rotating Stage • Hover to pause, drag to spin, or click any card
+          </p>
+          <div class="flex items-center gap-2">
+            <button onclick="rotateCarousel(1)" class="px-4 py-2 rounded-lg bg-[#181816] hover:bg-[#22221F] border border-[#2C2C28] font-mono text-xs text-[#EDE9E0] transition-colors">
+              ← Prev
+            </button>
+            <button id="pause-toggle-btn" onclick="toggleCarouselPause()" class="px-4 py-2 rounded-lg bg-[#181816] hover:bg-[#22221F] border border-[#2C2C28] font-mono text-xs text-[#D4713B] transition-colors">
+              Pause Spin
+            </button>
+            <button onclick="rotateCarousel(-1)" class="px-4 py-2 rounded-lg bg-[#181816] hover:bg-[#22221F] border border-[#2C2C28] font-mono text-xs text-[#EDE9E0] transition-colors">
+              Next →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE B: 3D TILT & 180° FLIP CARDS GRID -->
+      <div id="grid-view" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Cards injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. CERTIFICATIONS & INDEPENDENT LEARNING (INDEX 03) -->
+  <section id="certifications" class="relative z-10 py-24 px-6 md:px-16 border-b border-[#242420]">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 mb-12 border-b border-[#242420]">
+        <div>
+          <span class="font-mono text-xs text-[#D4713B] tracking-widest">03 / STRUCTURED TRAINING</span>
+          <h2 class="display-font text-3xl md:text-4xl font-bold text-[#EDE9E0] mt-2">Certifications & Learning</h2>
+        </div>
+        <span class="font-mono text-xs px-3.5 py-1.5 rounded-lg bg-[#181816] text-[#B5B0A6] border border-[#282824] self-start md:self-auto">
+          1 Completed • 3 In Progress • 3 Roadmap
+        </span>
+      </div>
+
+      <div class="reveal spotlight-card bg-[#161614]/95 border border-[#262622] rounded-2xl p-7 md:p-8 mb-8">
+        <div class="pb-5 border-b border-[#242420]">
+          <span class="font-mono text-xs text-[#D4713B] uppercase tracking-wider">Certification Series</span>
+          <h3 class="display-font text-xl md:text-2xl font-bold text-[#EDE9E0] mt-1">
+            ITBOX – Fundamental Cyber Security Specialist Complete Series
+          </h3>
+        </div>
+
+        <div class="divide-y divide-[#22221F] mt-2">
+          <div class="py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[#6E9E82] w-12">CS-00</span>
+              <span class="text-sm font-medium text-[#EDE9E0]">A-Z Journey Belajar Fundamental Cyber Security</span>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#6E9E82]/15 text-[#6E9E82] border border-[#6E9E82]/30 shrink-0">Completed</span>
+          </div>
+
+          <div class="py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[#D4713B] w-12">CS-01</span>
+              <span class="text-sm font-medium text-[#EDE9E0]">Android Penetration Testing</span>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#D4713B]/15 text-[#D4713B] border border-[#D4713B]/30 shrink-0">In Progress</span>
+          </div>
+
+          <div class="py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[#D4713B] w-12">CS-02</span>
+              <span class="text-sm font-medium text-[#EDE9E0]">DDoS & Wireless Hacking for Pentester</span>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#D4713B]/15 text-[#D4713B] border border-[#D4713B]/30 shrink-0">In Progress</span>
+          </div>
+
+          <div class="py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[#D4713B] w-12">CS-03</span>
+              <span class="text-sm font-medium text-[#EDE9E0]">SQL Injection untuk Web Security</span>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#D4713B]/15 text-[#D4713B] border border-[#D4713B]/30 shrink-0">In Progress</span>
+          </div>
+
+          <div class="py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[#96928A] w-12">CS-04</span>
+              <span class="text-sm text-[#96928A]">Bahasa C untuk Ethical Hacking</span>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#1D1D1A] text-[#96928A] border border-[#2B2B26] shrink-0">Roadmap</span>
+          </div>
+
+          <div class="py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[#96928A] w-12">CS-05</span>
+              <span class="text-sm text-[#96928A]">Python untuk Ethical Hacking</span>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#1D1D1A] text-[#96928A] border border-[#2B2B26] shrink-0">Roadmap</span>
+          </div>
+
+          <div class="pt-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <span class="font-mono text-xs text-[#96928A] w-12">CS-06</span>
+              <span class="text-sm text-[#96928A]">C# untuk Ethical Hacking</span>
+            </div>
+            <span class="font-mono text-xs px-2.5 py-1 rounded bg-[#1D1D1A] text-[#96928A] border border-[#2B2B26] shrink-0">Roadmap</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Independent Learning -->
+      <div class="reveal spotlight-card bg-[#161614]/95 border border-[#262622] rounded-2xl p-7">
+        <h3 class="display-font text-lg font-bold text-[#EDE9E0] mb-4">Independent Learning Tracks</h3>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3.5 py-2 rounded-lg bg-[#1D1D1A] text-[#D6D2C9] text-xs border border-[#2B2B26]">Independent Cybersecurity Learning</span>
+          <span class="px-3.5 py-2 rounded-lg bg-[#1D1D1A] text-[#D6D2C9] text-xs border border-[#2B2B26]">Hands-on Linux Environment Exploration</span>
+          <span class="px-3.5 py-2 rounded-lg bg-[#1D1D1A] text-[#D6D2C9] text-xs border border-[#2B2B26]">Ethical Hacking Fundamentals</span>
+          <span class="px-3.5 py-2 rounded-lg bg-[#1D1D1A] text-[#D6D2C9] text-xs border border-[#2B2B26]">Network Security Fundamentals</span>
+          <span class="px-3.5 py-2 rounded-lg bg-[#1D1D1A] text-[#D6D2C9] text-xs border border-[#2B2B26]">Web Application Security Learning</span>
+          <span class="px-3.5 py-2 rounded-lg bg-[#1D1D1A] text-[#D6D2C9] text-xs border border-[#2B2B26]">Programming & Technical Development</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CONTACT & VISITOR NOTES (INDEX 04) -->
+  <section id="contact" class="relative z-10 py-24 px-6 md:px-16">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 mb-14 border-b border-[#242420]">
+        <div>
+          <span class="font-mono text-xs text-[#D4713B] tracking-widest">04 / CONNECT</span>
+          <h2 class="display-font text-3xl md:text-4xl font-bold text-[#EDE9E0] mt-2">Direct Contact</h2>
+        </div>
+        <p class="text-[#96928A] text-sm max-w-md">
+          Open for Cybersecurity Internships, Junior Security Analyst roles, and technical discussions.
+        </p>
+      </div>
+
+      <!-- Direct Contact Links -->
+      <div class="reveal grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
+        <a href="mailto:dedysetiawibowo@gmail.com" class="spotlight-card tilt-card flex items-center justify-between bg-[#161614]/95 p-6 rounded-2xl border border-[#262622] hover:border-[#D4713B]/60 transition-colors group">
+          <div>
+            <p class="font-mono text-xs text-[#96928A]">EMAIL ADDRESS</p>
+            <p class="font-medium text-[#EDE9E0] text-sm md:text-base mt-1">dedysetiawibowo@gmail.com</p>
+          </div>
+          <span class="font-mono text-sm text-[#96928A] group-hover:text-[#D4713B] group-hover:translate-x-1 transition-all">↗</span>
+        </a>
+
+        <a href="https://wa.me/6285870435093" target="_blank" class="spotlight-card tilt-card flex items-center justify-between bg-[#161614]/95 p-6 rounded-2xl border border-[#262622] hover:border-[#6E9E82]/60 transition-colors group">
+          <div>
+            <p class="font-mono text-xs text-[#96928A]">PHONE / WHATSAPP</p>
+            <p class="font-medium text-[#EDE9E0] text-sm md:text-base mt-1">+62 858-7043-5093</p>
+          </div>
+          <span class="font-mono text-sm text-[#96928A] group-hover:text-[#6E9E82] group-hover:translate-x-1 transition-all">↗</span>
+        </a>
+      </div>
+
+      <!-- Message & Visitor Notes -->
+      <div class="reveal grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="spotlight-card bg-[#161614]/95 p-7 rounded-2xl border border-[#262622] space-y-4">
+          <h3 class="display-font text-lg font-bold text-[#EDE9E0]">Send a Message</h3>
+          <input id="msg-name" type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-xl bg-[#111110] border border-[#282824] text-sm text-[#EDE9E0] placeholder-[#6E6B64] focus:outline-none focus:border-[#D4713B] transition-colors" />
+          <input id="msg-email" type="email" placeholder="Your Email" class="w-full px-4 py-3 rounded-xl bg-[#111110] border border-[#282824] text-sm text-[#EDE9E0] placeholder-[#6E6B64] focus:outline-none focus:border-[#D4713B] transition-colors" />
+          <textarea id="msg-body" rows="4" placeholder="Write your message..." class="w-full px-4 py-3 rounded-xl bg-[#111110] border border-[#282824] text-sm text-[#EDE9E0] placeholder-[#6E6B64] focus:outline-none focus:border-[#D4713B] transition-colors"></textarea>
+          <button id="send-msg-btn" onclick="sendMessage()" class="w-full bg-[#EDE9E0] hover:bg-white text-[#111110] font-semibold py-3 rounded-xl transition-colors text-sm">
+            Send Message
+          </button>
+          <p id="msg-feedback" class="hidden text-xs font-mono text-center"></p>
+        </div>
+
+        <div class="spotlight-card bg-[#161614]/95 p-7 rounded-2xl border border-[#262622] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="display-font text-lg font-bold text-[#EDE9E0]">Visitor Notes</h3>
+              <span class="font-mono text-xs text-[#96928A]">(<span id="comment-count">1</span>)</span>
+            </div>
+            <div id="comment-list" class="space-y-3 max-h-48 overflow-y-auto pr-1 mb-4">
+              <div class="p-3.5 bg-[#111110] rounded-xl border border-[#242420]">
+                <p class="font-mono text-xs text-[#D4713B]">Visitor</p>
+                <p class="text-[#B5B0A6] text-xs mt-1 leading-relaxed">Interactive 3D showcase and clean cybersecurity lab documentation.</p>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-2.5">
+            <input id="comment-name" type="text" placeholder="Your name" class="w-full px-4 py-2.5 rounded-xl bg-[#111110] border border-[#282824] text-sm text-[#EDE9E0] placeholder-[#6E6B64] focus:outline-none focus:border-[#D4713B] transition-colors" />
+            <input id="comment-text" type="text" placeholder="Leave a note..." class="w-full px-4 py-2.5 rounded-xl bg-[#111110] border border-[#282824] text-sm text-[#EDE9E0] placeholder-[#6E6B64] focus:outline-none focus:border-[#D4713B] transition-colors" />
+            <button onclick="addComment()" class="w-full bg-[#20201D] hover:bg-[#2A2A26] text-[#EDE9E0] border border-[#2E2E2A] font-medium py-2.5 rounded-xl text-sm transition-colors">
+              Post Note
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="mt-20 pt-8 border-t border-[#242420] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#6E6B64]">
+        <span>© 2026 DEDY SETIA WIBOWO</span>
+        <span>CYBERSECURITY PORTFOLIO • BANDUNG</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- MODAL 1: TECHNICAL DETAILS -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel bg-[#171715] text-[#EDE9E0] max-w-lg w-full rounded-2xl p-7 shadow-2xl border border-[#2C2C28] relative">
+      <button onclick="closeModal('detail-modal')" class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-[#22221F] hover:bg-[#2C2C28] flex items-center justify-center text-[#96928A] hover:text-[#EDE9E0] transition-colors">
+        ✕
+      </button>
+      <span id="modal-badge" class="font-mono text-xs text-[#D4713B] uppercase tracking-wider"></span>
+      <h3 id="modal-title" class="display-font text-xl font-bold text-[#EDE9E0] mt-1.5"></h3>
+      <p id="modal-tech" class="font-mono text-xs text-[#96928A] mt-1"></p>
+      <ul id="modal-points" class="mt-5 space-y-2.5 text-sm text-[#B5B0A6] list-disc pl-5 leading-relaxed"></ul>
+      <div class="mt-6 pt-4 border-t border-[#242420] flex justify-end">
+        <button onclick="closeModal('detail-modal')" class="px-5 py-2 bg-[#EDE9E0] hover:bg-white text-[#111110] text-xs font-semibold rounded-lg transition-colors">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ATS-FRIENDLY 1-PAGE PRINTABLE CV -->
+  <div id="cv-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div id="printable-cv" class="modal-panel bg-white text-neutral-900 max-w-3xl w-full rounded-xl p-8 md:p-10 shadow-2xl relative my-8">
+      <div class="flex justify-between items-start border-b-2 border-neutral-900 pb-4">
+        <div>
+          <h2 class="display-font text-2xl md:text-3xl font-bold tracking-tight text-neutral-900">DEDY SETIA WIBOWO</h2>
+          <p class="text-sm font-semibold text-neutral-700 mt-0.5">Bachelor of Information Technology (Semester 5) • Cybersecurity Focus</p>
+          <p class="text-xs text-neutral-600 mt-1 font-medium">
+            Bandung, Indonesia • +62 858-7043-5093 • dedysetiawibowo@gmail.com
+          </p>
+          <p class="text-xs text-neutral-500 mt-0.5">Languages: Indonesian (Native), English (Beginner–Elementary)</p>
+        </div>
+        <div class="flex gap-2 no-print">
+          <button onclick="window.print()" class="px-4 py-2 bg-neutral-900 hover:bg-neutral-700 text-white text-xs font-medium rounded-lg transition-colors">
+            Print / Save PDF
+          </button>
+          <button onclick="closeModal('cv-modal')" class="w-8 h-8 rounded-lg bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-700 transition-colors">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-4 mt-5 text-xs md:text-sm leading-relaxed">
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-1.5">Professional Summary</h3>
+          <p class="text-neutral-700">Information Technology student at Telkom University with a growing interest in Cybersecurity, Ethical Hacking, and Network Security. Experienced in academic programming projects, Linux environments, network traffic analysis, and hands-on cybersecurity laboratories. Currently developing practical skills through independent learning and the ITBOX Fundamental Cyber Security Specialist Complete Series.</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-1.5">Education</h3>
+          <p class="font-bold text-neutral-800">Telkom University — Bachelor of Information Technology (S1 Teknologi Informasi) <span class="font-normal text-neutral-500">(Semester 5)</span></p>
+          <p class="text-neutral-600">Relevant Coursework: Cybersecurity Fundamentals, Computer Networking, Network Security, Programming, Database Management, Web Development, System Design.</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-1.5">Technical Skills</h3>
+          <p class="text-neutral-700"><strong>Cybersecurity & Tools:</strong> Ethical Hacking Fundamentals, OSINT, Reconnaissance, Wireshark, Shodan</p>
+          <p class="text-neutral-700"><strong>Networking & OS:</strong> TCP/IP, UDP, DNS, HTTP, Network Traffic Analysis, Kali Linux, Debian Linux, Windows</p>
+          <p class="text-neutral-700"><strong>Development & Virtualization:</strong> Python, Go, PHP, Laravel, MySQL, MariaDB, VirtualBox, Genymotion</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-1.5">Cybersecurity Practical Experience</h3>
+          <ul class="list-disc pl-5 space-y-1 text-neutral-700">
+            <li><strong>Kali Linux Environment & Ethical Hacking Lab:</strong> Configured Kali Linux in VirtualBox to explore ethical hacking environments and fundamental penetration testing.</li>
+            <li><strong>Open Source Intelligence (OSINT):</strong> Conducted passive reconnaissance and public information gathering using Shodan.io.</li>
+            <li><strong>WordPress Penetration Testing Lab:</strong> Built an isolated local WordPress lab using Ubuntu Server and Kali Linux over a virtual network for web security testing.</li>
+            <li><strong>Network Traffic Analysis:</strong> Captured and analyzed network packets and DNS traffic using Wireshark to understand protocol communication.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-1.5">Academic & Technical Projects</h3>
+          <ul class="list-disc pl-5 space-y-1 text-neutral-700">
+            <li><strong>Network Client-Proxy-Web Server:</strong> Built network communication architecture using Python, TCP, UDP, and HTTP.</li>
+            <li><strong>Internal Server Infrastructure Simulation:</strong> Configured internal Linux server simulation with Debian Linux, SSH, and VirtualBox.</li>
+            <li><strong>Student Management Web Application:</strong> Developed a CRUD web application using Laravel, PHP, and MySQL.</li>
+            <li><strong>ESP32-Based IoT Project:</strong> Built Wi-Fi-connected microcontroller prototype using ESP32 and electronics.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold uppercase tracking-wider text-neutral-900 border-b border-neutral-300 pb-1 mb-1.5">Certifications & Training</h3>
+          <p class="text-neutral-700"><strong>ITBOX – Fundamental Cyber Security Specialist Complete Series:</strong> Completed CS-00 (A-Z Journey); In Progress: CS-01 (Android Pentesting), CS-02 (DDoS & Wireless Hacking), CS-03 (SQL Injection).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
